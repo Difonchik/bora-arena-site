@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Исходники — BORA ARENA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">BORA ARENA</a>
+    <nav>
+      <a href="index.html">Проект</a>
+      <a href="sources.html" class="active">Исходники</a>
+      <a href="changelog.html">История версий</a>
+      <a href="roadmap.html">Задачи</a>
+      <a href="https://github.com/Difonchik/bora-arena" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Исходники</h1>
+  <p class="lead">Все скрипты лежат в <code>Assets/</code>. Сцена и префаб не хранятся в репозитории — их создаёт редакторный скрипт <code>ArenaBuild.SetupProject()</code> при сборке или из меню <code>BORA ARENA → Подготовить проект</code>.</p>
+
+  <h2>Структура репозитория</h2>
+  <pre><code>bora-arena/
+├── Assets/
+│   ├── Arena/Scripts/
+│   │   ├── Arena/ParametricArena.cs
+│   │   └── Network/
+│   │       ├── ArenaNetworkManager.cs
+│   │       ├── NetworkPlayerRig.cs
+│   │       └── TwoPointArenaCalibrator.cs
+│   └── Editor/ArenaBuild.cs
+├── Packages/manifest.json
+├── ProjectSettings/ProjectVersion.txt
+├── docs/                    ← этот сайт
+├── .github/workflows/build.yml
+├── CHANGELOG.md
+├── CI_BUILD.md
+└── README.md</code></pre>
+
+  <h2>Файлы и классы</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Файл</th><th>Класс</th><th>Назначение</th></tr>
+    <tr>
+      <td><code>ArenaNetworkManager.cs</code></td>
+      <td><code>BoraArena.ArenaNetworkManager</code></td>
+      <td>Наследник Mirror <code>NetworkManager</code>. На Windows и в редакторе стартует сервер, на Android — клиент с поиском сервера. Порядок запуска, порт, переподключение, калибровка всех шлемов, минимальный IMGUI-пульт.</td>
+    </tr>
+    <tr>
+      <td><code>NetworkPlayerRig.cs</code></td>
+      <td><code>BoraArena.NetworkPlayerRig</code></td>
+      <td>Сетевой игрок шлема: голова и две руки синхронизируются в локальных координатах ArenaRoot через <code>[Command] CmdUpdatePose</code> и SyncVar, остальные клиенты интерполируют аватар.</td>
+    </tr>
+    <tr>
+      <td><code>TwoPointArenaCalibrator.cs</code></td>
+      <td><code>BoraArena.TwoPointArenaCalibrator</code></td>
+      <td>Двухточечная колокация по команде сервера: <code>ServerBeginCalibration()</code> → <code>TargetBeginCalibration()</code>. Курок (в редакторе — клавиша C), <code>LookRotation</code>, PlayerPrefs.</td>
+    </tr>
+    <tr>
+      <td><code>ParametricArena.cs</code></td>
+      <td><code>BoraArena.ParametricArena</code></td>
+      <td>Параметрический зал: стены по Width/Length, красная подсветка ближе 0,7 м, режим Split с перегородкой, зоны Zone 1 / Zone 2, <code>IsInside</code>.</td>
+    </tr>
+    <tr>
+      <td><code>Editor/ArenaBuild.cs</code></td>
+      <td><code>BoraArena.EditorTools.ArenaBuild</code></td>
+      <td>Редакторный скрипт: <code>SetupProject()</code>, <code>BuildAndroid()</code>, <code>BuildWindows()</code>. Создаёт префаб Player, сцену Arena, материалы, выставляет PlayerSettings и пытается включить OpenXR loader.</td>
+    </tr>
+    <tr>
+      <td><code>.github/workflows/build.yml</code></td>
+      <td>—</td>
+      <td>CI на GitHub Actions (GameCI): Android APK и Windows Server. Клонирует Mirror в <code>Assets/Mirror</code>, вызывает <code>ArenaBuild</code>, выкладывает артефакты.</td>
+    </tr>
+  </table>
+  </div>
+
+  <h2>Ключевые методы</h2>
+
+  <h3>ArenaNetworkManager</h3>
+  <pre><code>StartArenaServer()            // запуск сервера, порт arenaPort (7777)
+StartArenaClient()            // поиск сервера через NetworkDiscovery
+SuppressAutoReconnect(bool)   // запретить автопереподключение
+CalibrateAllPlayers()         // TargetRpc калибровки всем подключённым шлемам
+CalibratePlayer(rig)          // калибровка одного шлема
+ConnectedPlayers              // число подключений на сервере</code></pre>
+
+  <h3>NetworkPlayerRig</h3>
+  <pre><code>CmdUpdatePose(headPos, headRot, leftPos, leftRot, rightPos, rightRot)
+CmdReportCalibrated(bool)
+IsCalibrated                  // SyncVar-состояние калибровки</code></pre>
+
+  <h3>TwoPointArenaCalibrator</h3>
+  <pre><code>ServerBeginCalibration()      // [Server] отправляет TargetRpc владельцу
+TargetBeginCalibration()      // [TargetRpc] включает режим на шлеме
+ClearSavedCalibration()       // удалить сохранённую калибровку из PlayerPrefs
+IsCalibrating                 // идёт ли калибровка сейчас</code></pre>
+
+  <h3>ParametricArena</h3>
+  <pre><code>SetSize(width, length)        // перестроить зал
+SetMode(ArenaMode)            // Full / Split
+SetSplitMode(bool)
+Rebuild()                     // пересоздать стены
+GetZoneId(worldPos)           // 1 или 2 (в Full всегда 1)
+GetZoneCenter(zone)
+IsInside(worldPos, margin)
+SetWarningHighlight(bool)     // подсветка у стен</code></pre>
+
+  <h2>Пакеты</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Пакет</th><th>Версия / источник</th></tr>
+    <tr><td><code>com.unity.render-pipelines.universal</code></td><td>14.0.11</td></tr>
+    <tr><td><code>com.unity.xr.interaction.toolkit</code></td><td>2.5.4</td></tr>
+    <tr><td><code>com.unity.xr.openxr</code></td><td>1.10.0</td></tr>
+    <tr><td><code>com.unity.xr.management</code></td><td>4.4.0</td></tr>
+    <tr><td><code>com.unity.inputsystem</code></td><td>1.7.0</td></tr>
+    <tr><td><code>com.unity.xr.openxr.picoxr</code></td><td>git: Pico-Developer/PICO-Unity-OpenXR-SDK</td></tr>
+    <tr><td>Mirror Networking</td><td>клонируется CI из github.com/MirrorNetworking/Mirror в <code>Assets/Mirror</code></td></tr>
+  </table>
+  </div>
+
+  <h2>Сцена и префаб</h2>
+  <p class="lead">Их создаёт <code>ArenaBuild.SetupProject()</code>:</p>
+  <ul class="plain">
+    <li><b>ArenaRoot</b> — <code>ParametricArena</code> (10 × 20 м, высота стен 2,6 м), дочерний пол.</li>
+    <li><b>NetworkManager</b> — <code>ArenaNetworkManager</code>, <code>KcpTransport</code>, <code>NetworkDiscovery</code>, ссылка на префаб Player.</li>
+    <li><b>Main Camera</b> — тег MainCamera, <code>TrackedPoseDriver</code> с привязками <code>&lt;XRHMD&gt;/centerEyePosition</code> и <code>centerEyeRotation</code>.</li>
+    <li><b>Player.prefab</b> — <code>NetworkIdentity</code>, <code>NetworkPlayerRig</code>, <code>TwoPointArenaCalibrator</code>, дочерний Avatar (Head, LeftHand, RightHand — сферы).</li>
+  </ul>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BORA ARENA · v0.1.0</span>
+    <span><a href="https://github.com/Difonchik/bora-arena">github.com/Difonchik/bora-arena</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

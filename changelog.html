@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>История версий — BORA ARENA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">BORA ARENA</a>
+    <nav>
+      <a href="index.html">Проект</a>
+      <a href="sources.html">Исходники</a>
+      <a href="changelog.html" class="active">История версий</a>
+      <a href="roadmap.html">Задачи</a>
+      <a href="https://github.com/Difonchik/bora-arena" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>История версий</h1>
+  <p class="lead">Полный список — в <a href="https://github.com/Difonchik/bora-arena/blob/main/CHANGELOG.md">CHANGELOG.md</a> и в <a href="https://github.com/Difonchik/bora-arena/releases">релизах GitHub</a>.</p>
+
+  <div class="version">
+    <span class="tag ok">v0.1.0</span>
+    <div class="date">31.12.2026</div>
+    <h3>Публикация проекта</h3>
+    <ul class="plain">
+      <li>Репозиторий <a href="https://github.com/Difonchik/bora-arena">Difonchik/bora-arena</a>, ветка main.</li>
+      <li>Сайт проекта на GitHub Pages.</li>
+      <li>Документация: README, описание исходников, инструкция по CI.</li>
+      <li>12 задач в GitHub Issues (проблемы и план работ).</li>
+      <li>Релиз v0.1.0 с архивом исходников.</li>
+    </ul>
+  </div>
+
+  <div class="version">
+    <span class="tag">0.1.0-dev</span>
+    <div class="date">30.12.2026</div>
+    <h3>CI и автоматическая сборка</h3>
+    <ul class="plain">
+      <li>Workflow <code>.github/workflows/build.yml</code> (GameCI): Android APK и Windows Server EXE.</li>
+      <li>Редакторный скрипт <code>Assets/Editor/ArenaBuild.cs</code>: создание сцены Arena, префаба Player, материалов, PlayerSettings; попытка включить OpenXR loader.</li>
+      <li><code>Packages/manifest.json</code>: добавлен PICO Unity OpenXR SDK, список пакетов под Unity 2022.3.</li>
+      <li><code>ProjectSettings/ProjectVersion.txt</code> — Unity 2022.3.22f1.</li>
+      <li>Инструкция <code>CI_BUILD.md</code>.</li>
+    </ul>
+  </div>
+
+  <div class="version">
+    <span class="tag">0.1.0-dev</span>
+    <div class="date">29.12.2026</div>
+    <h3>Сеть, колокация, параметрический зал</h3>
+    <ul class="plain">
+      <li><code>ArenaNetworkManager</code>: автозапуск сервера на Windows, поиск сервера на Android, переподключение, пульт оператора.</li>
+      <li><code>NetworkPlayerRig</code>: синхронизация головы и рук относительно ArenaRoot.</li>
+      <li><code>TwoPointArenaCalibrator</code>: калибровка по двум точкам, PlayerPrefs.</li>
+      <li><code>ParametricArena</code>: стены, красная подсветка у 0,7 м, режим Split, зоны.</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BORA ARENA · v0.1.0</span>
+    <span><a href="https://github.com/Difonchik/bora-arena">github.com/Difonchik/bora-arena</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

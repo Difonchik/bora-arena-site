@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачи и проблемы — BORA ARENA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">BORA ARENA</a>
+    <nav>
+      <a href="index.html">Проект</a>
+      <a href="sources.html">Исходники</a>
+      <a href="changelog.html">История версий</a>
+      <a href="roadmap.html" class="active">Задачи</a>
+      <a href="https://github.com/Difonchik/bora-arena" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Задачи и проблемы</h1>
+  <p class="lead">Открытые пункты также заведены в <a href="https://github.com/Difonchik/bora-arena/issues">GitHub Issues</a>.</p>
+
+  <h2>Проблемы</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>#</th><th>Проблема</th><th>Что нужно</th></tr>
+    <tr>
+      <td><a href="https://github.com/Difonchik/bora-arena/issues/1">1</a></td>
+      <td><span class="tag bug">bug</span> CI без секретов Unity</td>
+      <td>Добавить <code>UNITY_LICENSE</code>, <code>UNITY_EMAIL</code>, <code>UNITY_PASSWORD</code> и получить первую зелёную сборку APK.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Difonchik/bora-arena/issues/2">2</a></td>
+      <td><span class="tag bug">bug</span> OpenXR loader настраивается рефлексией</td>
+      <td>Подтвердить автонастройку, включить фичи PICO OpenXR и Meta Quest Support; проверить стерео-картинку и трекинг.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Difonchik/bora-arena/issues/4">4</a></td>
+      <td><span class="tag bug">bug</span> Пол сцены 10×20 не следует за Width/Length</td>
+      <td>Строить пол внутри <code>ParametricArena.Rebuild()</code> или обновлять в <code>SetSize()</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Difonchik/bora-arena/issues/11">11</a></td>
+      <td><span class="tag bug">bug</span> Mirror из master, PICO SDK без тега</td>
+      <td>Зафиксировать коммит/тег, чтобы сборки были воспроизводимы.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Difonchik/bora-arena/issues/3">3</a></td>
+      <td><span class="tag bug">bug</span> Проект на Built-in, а не на URP</td>
+      <td>Создать URP Asset, перевести материалы стен и пола.</td>
+    </tr>
+  </table>
+  </div>
+
+  <h2>Что добавить</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>#</th><th>Задача</th></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/5">5</a></td><td>Калибровка: подсказка в шлеме (точка A / точка B) и сброс сохранённой калибровки с пульта.</td></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/6">6</a></td><td>Пульт оператора на Canvas: список шлемов (ID, заряд, пинг), команды, зоны, камера сверху и камера наблюдателя на ТВ.</td></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/7">7</a></td><td>Синхронизация режима Split с сервера на все шлемы.</td></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/8">8</a></td><td>Режим «Батл»: лазертаг, 100 HP, три оружия, респавн 5 с, счёт.</td></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/9">9</a></td><td>Режимы «Зомби» (PvE-волны) и «Вечеринка» для 6+.</td></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/10">10</a></td><td>Массовая установка APK на 18 шлемов по ADB.</td></tr>
+    <tr><td><a href="https://github.com/Difonchik/bora-arena/issues/12">12</a></td><td>Тест на реальных Pico 4 и Quest 3 в зале: поиск сервера, 18 шлемов, калибровка, подсветка стен.</td></tr>
+  </table>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BORA ARENA · v0.1.0</span>
+    <span><a href="https://github.com/Difonchik/bora-arena">github.com/Difonchik/bora-arena</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

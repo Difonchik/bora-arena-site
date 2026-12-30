@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BORA ARENA</title>
+<meta name="description" content="BORA ARENA: внутренняя документация проекта.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">BORA ARENA</a>
+    <nav>
+      <a href="index.html" class="active">Проект</a>
+      <a href="sources.html">Исходники</a>
+      <a href="changelog.html">История версий</a>
+      <a href="roadmap.html">Задачи</a>
+      <a href="https://github.com/Difonchik/bora-arena" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>BORA ARENA</h1>
+  <p class="lead">Внутренняя документация проекта. Free-roam VR-арена в Улан-Удэ: один зал около 200 м² без колонн, 16 шлемов Pico 4 и 2 Meta Quest 3. Шлемы автономные и работают по Wi-Fi, сервер и пульт оператора — на Windows-ноутбуке.</p>
+
+  <div class="facts">
+    <div class="fact"><b>18</b><span>шлемов: 16 Pico 4 + 2 Quest 3</span></div>
+    <div class="fact"><b>200 м²</b><span>зал без колонн, высота ~3 м</span></div>
+    <div class="fact"><b>10 × 20 м</b><span>параметры зала по умолчанию</span></div>
+    <div class="fact"><b>2</b><span>режима: Full / Split</span></div>
+  </div>
+
+  <h2>О проекте</h2>
+  <p class="lead">Проект — Unity 2022.3 LTS, XR Interaction Toolkit, OpenXR, Mirror Networking (KCP-транспорт, NetworkDiscovery). Один проект и одна сцена для двух платформ: Windows-сборка запускается как сервер с минимальным пультом оператора, Android-сборка — как VR-клиент, который сам находит сервер в локальной сети и подключается.</p>
+
+  <h2>Как устроено</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Сеть</h3>
+      <p>Mirror, KCP-транспорт, порт 7777. Клиент ищет сервер через NetworkDiscovery (UDP broadcast), при обрыве связи переподключается сам. Позы SyncVar отправляются 30 раз в секунду.</p>
+    </div>
+    <div class="card">
+      <h3>Колокация</h3>
+      <p>Двухточечная калибровка: первое нажатие правого курка в точке A ставит ArenaRoot на пол под головой, второе в точке B задаёт поворот через <code>LookRotation</code>. Результат хранится в PlayerPrefs шлема и применяется при следующем запуске.</p>
+    </div>
+    <div class="card">
+      <h3>Зал</h3>
+      <p><code>ParametricArena</code> строит стены по Width и Length от угла, подсвечивает их красным при приближении головы ближе 0,7 м, поддерживает режим Split с перегородкой и зонами Zone 1 / Zone 2.</p>
+    </div>
+    <div class="card">
+      <h3>Пульт и сборка</h3>
+      <p>На сервере — минимальный IMGUI-пульт: статус, число шлемов, кнопки «Калибровать все шлемы» и «Остановить сервер». Сборка APK и EXE — через GitHub Actions (GameCI) или локально из меню <code>BORA ARENA → Подготовить проект</code>.</p>
+    </div>
+  </div>
+
+  <h2>Ссылки</h2>
+  <ul class="plain">
+    <li><a href="https://github.com/Difonchik/bora-arena">Репозиторий на GitHub</a> — исходники, workflow сборки.</li>
+    <li><a href="https://github.com/Difonchik/bora-arena/releases">Релизы</a> — версии и архивы проекта.</li>
+    <li><a href="https://github.com/Difonchik/bora-arena/issues">Задачи и проблемы</a> — 12 открытых пунктов.</li>
+    <li><a href="sources.html">Описание исходников</a> — что делает каждый файл.</li>
+    <li><a href="changelog.html">История версий</a> — что менялось.</li>
+    <li><a href="roadmap.html">Задачи и проблемы</a> — баги и план работ.</li>
+  </ul>
+
+  <h2>Статус</h2>
+  <p class="lead">Текущая версия — <span class="tag">v0.1.0</span> от 31.12.2026. Сборка в CI требует секретов Unity (<code>UNITY_LICENSE</code>, <code>UNITY_EMAIL</code>, <code>UNITY_PASSWORD</code>); без них шаг сборки пропускается.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BORA ARENA · v0.1.0</span>
+    <span><a href="https://github.com/Difonchik/bora-arena">github.com/Difonchik/bora-arena</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
