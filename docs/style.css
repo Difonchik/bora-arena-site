@@ -179,3 +179,5 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .grid { grid-template-columns: 1fr; }
   h1 { font-size: 28px; }
 }
+
+.brand .logo { height: 30px; width: 30px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 8px; }
